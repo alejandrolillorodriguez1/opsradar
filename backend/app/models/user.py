@@ -14,8 +14,8 @@ class User(Base) :
         nullable = False,
     )
 
-    gmail : Mapped[str] = mapped_column(
-        String(200),
+    email : Mapped[str] = mapped_column(
+        String(254),
         nullable = False,
         unique = True,
     )
@@ -25,14 +25,14 @@ class User(Base) :
         nullable=False,
         server_default=func.now(),
     )
-    
+
     is_active : Mapped[bool] = mapped_column(
         nullable = False,
         server_default=true(),
     )
 
-    hash_password : Mapped[str] = mapped_column(
-        String(200),
+    hashed_password : Mapped[str] = mapped_column(
+        String(255),
         nullable = False,
     )
 

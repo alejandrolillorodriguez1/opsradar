@@ -28,12 +28,12 @@ class Membership(Base):
 
     id : Mapped[int] = mapped_column(primary_key = True)
     user_id : Mapped[int] = mapped_column(
-        ForeignKey("user.id",ondelete = "CASCADE"),
+        ForeignKey("user.id"),
         nullable = False
     )
 
     organization_id : Mapped[int] = mapped_column(
-        ForeignKey("organization.id",ondelete = "CASCADE"),
+        ForeignKey("organizations.id"),
         nullable = False
     )
 
