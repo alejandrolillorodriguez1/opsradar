@@ -20,10 +20,10 @@ def register_user(
     user_in: UserCreate,
     db: Session = Depends(get_db),
 ) -> User:
-    email = str(user_in.gmail).lower()
+    email = str(user_in.email).lower()
 
     existing_user = db.scalar(
-        select(User).where(User.gmail == email)
+        select(User).where(User.email == email)
     )
 
     if existing_user is not None:
@@ -34,8 +34,8 @@ def register_user(
 
     user = User(
         name=user_in.name,
-        gmail=email,
-        hash_password=hash_password(user_in.password),
+        email=email,
+        hashed_password=hash_password(user_in.password),
     )
 
     db.add(user)
@@ -47,7 +47,7 @@ def register_user(
 
         # Otra petición podría haber registrado el correo
         # después de nuestra comprobación inicial.
-        if db.scalar(select(User).where(User.gmail == email)) is not None:
+        if db.scalar(select(User).where(User.email == email)) is not None:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Email already registered",

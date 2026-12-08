@@ -14,10 +14,10 @@ class User(Base) :
         nullable = False,
     )
 
-    email : Mapped[str] = mapped_column(
+    email: Mapped[str] = mapped_column(
         String(254),
-        nullable = False,
-        unique = True,
+        nullable=False,
+        unique=True,
     )
 
     created_at: Mapped[datetime] = mapped_column(
