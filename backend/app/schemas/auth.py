@@ -12,5 +12,5 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=15, max_length=128)
 
 class TokenResponse(BaseModel):
-    access_token = str 
+    access_token : str 
     token_type: Literal["bearer"] = "bearer"
