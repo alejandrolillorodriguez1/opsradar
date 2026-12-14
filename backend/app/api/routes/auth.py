@@ -8,6 +8,7 @@ from app.core.security import hash_password, verify_password, create_access_toke
 from app.models.user import User
 from app.schemas.user import UserCreate, UserRead
 from app.schemas.auth import LoginRequest, TokenResponse
+from app.api.deps import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -94,6 +95,12 @@ def login(
     return TokenResponse(
         access_token=create_access_token(user.id),
     )
+
+@router.get("/me", response_model=UserRead)
+def read_current_user(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    return current_user
 
     
 

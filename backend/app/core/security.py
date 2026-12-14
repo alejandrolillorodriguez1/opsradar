@@ -22,3 +22,25 @@ def create_access_token(user_id):
         "exp": expires_at,
     }
     return jwt.encode(payload, settings.jwt_secret_key.get_secret_value(), algorithm="HS256")
+
+def decode_access_token(token: str) -> int:
+    settings = get_settings()
+
+    payload = jwt.decode(
+        token,
+        settings.jwt_secret_key.get_secret_value(),
+        algorithms=["HS256"],
+        options={"require": ["sub", "exp"]},
+    )
+
+    subject = payload["sub"]
+
+    if not isinstance(subject, str) or not subject.isascii() or not subject.isdecimal():
+        raise jwt.InvalidTokenError("Invalid user identifier")
+
+    user_id = int(subject)
+
+    if user_id <= 0:
+        raise jwt.InvalidTokenError("Invalid user identifier")
+
+    return user_id
